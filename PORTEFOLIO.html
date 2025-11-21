@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Professionnel - Dynamique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+.realisation-visual {
+    width: 100%;
+    height: 250px; /* La hauteur fixe des visuels des cartes */
+    object-fit: cover; /* C'est cette propriété qui est essentielle */
+    /* Les lignes suivantes peuvent être supprimées ou ignorées si vous mettez une image */
+    background: #dcdcdc; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--darker-bg);
+}
+
+/* AJOUTEZ CECI si ce n'est pas déjà implicitement géré par .realisation-visual */
+.realisation-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cela garantit que l'image couvre entièrement la div sans être déformée */
+    display: block; /* Supprime les espaces blancs sous l'image */
+}
+
+        /* AJOUT POUR LA PHOTO DE PROFIL */
+#profile-picture {
+    /* Style par défaut pour que l'image s'adapte à la div */
+    width: 100%; 
+    height: auto; 
+    display: block;
+    
+    /* Option 1 : Image Ronde (Très professionnel et commun) */
+    border-radius: 50%; 
+    max-width: 300px; /* Limiter la taille de l'image ronde */
+    margin: 0 auto; /* Centrer l'image ronde */
+    object-fit: cover; /* S'assurer que l'image remplit le cercle sans déformation */
+    height: 300px; /* Pour forcer la hauteur et obtenir un cercle parfait */
+    
+    /* Pour contrer la petite animation 'float' par défaut du conteneur parent pour plus de stabilité */
+    animation: none; 
+}
+
+/* Le hover est conservé sur le conteneur .about-image:hover */
+
+        /* CORRECTION: Ajout du sélecteur universel '*' pour la réinitialisation */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #ff6b35;
+            --primary-blue: #4a90e2;
+            --dark-bg: #1a1a2e;
+            --darker-bg: #0f3460;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e8f1f8 100%);
+            overflow-x: hidden;
+        }
+
+        /* ============ ANIMATIONS GLOBALES (Non modifiées) ============ */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 107, 53, 0.6);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* NOUVEAU STYLE POUR L'EFFET DE FRAPPE */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-orange); }
+        }
+
+        .typing-cursor {
+            border-right: 3px solid var(--primary-orange); /* Curseur */
+            animation: blink-caret 0.75s step-end infinite;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        
+        /* ============ HEADER & NAVIGATION - NOUVEAU STYLE ============ */
+        header {
+            /* Maintien du dégradé de base mais avec transparence */
+            background: rgba(26, 26, 46, 0.85); /* var(--dark-bg) + opacité */
+            /* Ajout de l'effet de verre dépoli */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); 
+            
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3); /* Ombre plus marquée */
+            animation: slideInDown 0.6s ease;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            /* Effet de brillance douce */
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: shimmer 3s infinite 0.5s;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NOUVEAU LOGO */
+        .logo {
+            font-size: 1.8rem; /* Taille légèrement ajustée */
+            font-weight: 900; /* Plus gras */
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--primary-orange), #ff9900, var(--primary-blue)); /* Dégradé plus riche */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transition plus dynamique */
+            
+            /* Amélioration de l'effet 3D */
+            filter: drop-shadow(0 0 5px rgba(255, 107, 53, 0.5));
+            animation: slideInLeft 0.6s ease, float 4s ease-in-out infinite; /* Animation de flotte subtile */
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 1.5em; /* Icône plus grande que le texte */
+            margin-right: 10px;
+            color: var(--primary-orange);
+            transition: transform 0.4s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotateX(10deg) translateY(-2px); /* Effet 3D sur le hover */
+            filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.8));
+        }
+
+        .logo:hover i {
+            transform: rotate(360deg) scale(1.1);
+            color: #ff9900; /* Changement de couleur de l'icône au survol */
+        }
+        
+        /* NAVIGATION LINKS MODIFIÉS */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem; /* Espace augmenté */
+            animation: slideInRight 0.6s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0; /* Ajout d'un padding pour la zone de clic */
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transition plus douce */
+            position: relative;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-blue));
+            transition: width 0.4s ease-out; /* Durée ajustée */
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+            transform: translateY(-5px); /* Animation de "ressort" */
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.3); /* Ombre de texte au survol */
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+        
+        /* Menu Hamburger (Maintien) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px); /* Ajustement pour un meilleur X */
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px); /* Ajustement pour un meilleur X */
+        }
+        
+        /* Reste du CSS (Non modifié pour l'instant) */
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 50%, #16213e 100%);
+            color: var(--white);
+            padding: 180px 2rem 120px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.8s ease;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        /* Style modifié pour le texte dynamique */
+        .hero h1 .highlight {
+            display: block; /* Pour mettre le texte dynamique sur une nouvelle ligne ou le centrer plus facilement */
+            font-size: 3rem; 
+            margin-top: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.8s ease 0.2s both;
+            color: #ccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #ff8c42 100%);
+            color: var(--white);
+            padding: 15px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-orange);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--primary-orange);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--primary-orange);
+            color: var(--white);
+        }
+
+        /* ============ ABOUT SECTION ============ */
+        .about {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--dark-bg);
+            position: relative;
+            padding-bottom: 2rem;
+            animation: slideInDown 0.8s ease;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-blue));
+            border-radius: 3px;
+            animation: scaleIn 0.8s ease 0.3s both;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .about-text h2 {
+            color: var(--darker-bg);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            animation: slideInLeft 0.8s ease 0.1s both;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            animation: slideInLeft 0.8s ease;
+            transition: all 0.3s ease;
+        }
+
+        .about-text p:hover {
+            color: var(--primary-orange);
+            transform: translateX(10px);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--primary-blue), #3a7dd8);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: scaleIn 0.6s ease;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .skill-tag:hover::before {
+            left: 100%;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, var(--primary-orange), #ff8c42);
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .about-image {
+            position: relative;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 30px 70px rgba(255, 107, 53, 0.3);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-blue));
+            border-radius: 15px;
+            z-index: -1;
+            animation: rotate 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            border-radius: 15px;
+            z-index: -2;
+            animation: rotate 25s linear infinite reverse;
+            opacity: 0.2;
+        }
+
+        /* ============ REALISATIONS/PROJECTS SECTION (AJOUTS POUR TABS) ============ */
+        .projects {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e8f1f8 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projects::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NOUVEAUX STYLES POUR LES ONGLES (TABS) */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            gap: 1.5rem;
+        }
+
+        .category-tab {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            user-select: none;
+        }
+
+        .category-tab:hover {
+            background: rgba(74, 144, 226, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-blue));
+            color: var(--white);
+            border-color: var(--primary-orange);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+            animation: bounce 0.5s ease-in-out 1;
+        }
+
+        /* Contenu des onglets */
+        .tab-content {
+            display: none; /* Cache tous les contenus par défaut */
+            animation: fadeIn 0.8s ease;
+        }
+
+        .tab-content.active {
+            display: block; /* Affiche le contenu actif */
+        }
+
+        .realisation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .realisation-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: scaleIn 0.8s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .realisation-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .realisation-visual {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            /* Placeholder pour l'image */
+            background: #dcdcdc; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--darker-bg);
+        }
+
+        .realisation-info {
+            padding: 1.5rem;
+        }
+
+        .realisation-info h3 {
+            color: var(--primary-orange);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .realisation-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* ============ SERVICES SECTION ============ */
+        .services {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--white) 0%, #f8f9fa 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-orange);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            animation: slideInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(74, 144, 226, 0.1));
+            transition: top 0.3s ease;
+            z-index: 0;
+        }
+
+        .service-card:hover::before {
+            top: 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--primary-blue);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+        }
+
+        .service-card:hover .service-icon {
+            animation: rotate 0.6s ease;
+        }
+
+        .service-card h3 {
+            color: var(--darker-bg);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            animation: slideInDown 0.6s ease;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover h3 {
+            color: var(--primary-orange);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 0.6s ease 0.1s both;
+        }
+
+        /* ============ CONTACT SECTION ============ */
+        .contact {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 50%, #16213e 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .contact::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .contact-info-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            animation: slideInLeft 0.8s ease;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-info-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-info-item span {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .contact-info-item:hover span {
+            animation: rotate 0.6s ease;
+        }
+
+        .contact-info-item p {
+            margin: 0;
+        }
+
+        .contact-info-item p:first-child {
+            font-weight: 600;
+            color: var(--primary-orange);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--white);
+            animation: slideInRight 0.6s ease;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid rgba(74, 144, 226, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            font-family: inherit;
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #ff8c42 100%);
+            color: var(--white);
+            padding: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease 0.2s both;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links a {
+            color: var(--primary-orange);
+            font-size: 1.8rem;
+        }
+
+        /* MEDIA QUERIES pour la nav mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--darker-bg);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+                padding: 1rem 2rem;
+                gap: 1rem;
+                opacity: 0;
+                transform: translateY(-20px);
+                transition: opacity 0.3s ease, transform 0.3s ease;
+            }
+
+            .nav-links.active {
+                display: flex;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h1 .highlight {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1; /* Place l'image au-dessus du texte sur mobile */
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-toolbox"></i> 
+                NK_Portfolio
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#projects">Réalisations</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Bonjour, je suis TRESOR NKE <span class="highlight">
+                    <span id="typewriter-text"></span>
+                    <span class="typing-cursor"></span>
+                </span></h1>
+                <p>J’aide les marques à devenir mémorables grâce à des visuels impactants et des stratégies social media efficaces.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="cta-button">Contactez-moi !</a>
+                    <a href="#projects" class="cta-button secondary">Voir mes réalisations</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2 class="section-title">À Propos de Moi</h2>
+            <p class="section-subtitle">Mon parcours et mes compétences techniques.</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Professionnel <span class="highlight">Créatif</span></h2>
+                    <p>Je suis Community Manager & Graphiste avec 3 ans d’expérience, spécialisé dans la création de contenus visuels impactants et la gestion stratégique des réseaux sociaux.</p>
+                    <p>Mon rôle : aider les entreprises et créateurs à renforcer leur image, attirer plus d’attention et générer plus d’engagement et de ventes.</p>
+                    <div class="skills">
+                        <u><h2>Compétences <span class="highlight">techniques</span></h2></u>
+                        <span class="skill-tag">Création graphique</span>
+                        <span class="skill-tag">Photoshop, Illustrator, Canva</span>
+                        <span class="skill-tag">Branding & identité visuelle</span>
+                        <span class="skill-tag">gestion de communauté</span>
+                        <span class="skill-tag">Publicités Facebook/Instagram</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="Tresor nke.jpg" alt="Photo de profil de TRESOR NKE" id="profile-picture">
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="projects" class="projects">
+            <div class="projects-container">
+                <h2 class="section-title" style="color: var(--dark-bg);">Mes Réalisations</h2>
+                <p class="section-subtitle">Quelques créations organisées par catégories d'expertise.</p>
+                
+                <div class="category-tabs">
+                    <div class="category-tab active" data-category="conception">Conception graphique</div>
+                    <div class="category-tab" data-category="video">Vidéo et Spot</div>
+                    <div class="category-tab" data-category="branding">Branding et Identité Visuelle</div>
+                    <div class="category-tab" data-category="campagne">Campagne Publicitaire</div>
+                    <div class="category-tab" data-category="temoignage">Témoignage Client</div>
+                </div>
+
+                <div id="conception-content" class="tab-content active">
+                    <div class="realisation-grid">
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                            <img src="FLyer/Conception 1.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Flyer Promotionnel: Journée Portes Ouvertes</h3>
+                                <p>Conception du design, de l'accroche et mise en page pour un événement publicitaire grand public.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                <img src="FLyer/Conception 2.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet B: Design de Livre Blanc</h3>
+                                <p>Mise en page complète d'un document de 50 pages pour un client B2B.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                <img src="FLyer/Conception 10.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet C: Affiche Événementielle</h3>
+                                <p>Conception d'une affiche pour un festival de musique.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                <img src="FLyer/Conception 3.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet D: Infographie Complexe</h3>
+                                <p>Visualisation de données pour un rapport annuel.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                               <img src="FLyer/Conception 4.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet E: Habillage de Réseaux Sociaux</h3>
+                                <p>Création de templates et de bannières pour les plateformes sociales.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                <img src="FLyer/Conception 5.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet F: Packaging Produit</h3>
+                                <p>Design d'emballage pour une nouvelle gamme de produits cosmétiques.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                <img src="FLyer/Conception 6.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet G: Carte de Visite Premium</h3>
+                                <p>Conception de cartes de visite avec finitions spéciales (vernis sélectif).</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                               <img src="FLyer/Conception 7.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet H: Illustration Digitale</h3>
+                                <p>Création d'une série d'illustrations vectorielles pour un site web.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                               <img src="FLyer/Conception 8.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet I: Maquette UI/UX</h3>
+                                <p>Wireframing et design d'une interface d'application mobile.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                <img src="FLyer/Conception 9.jpg" alt="Flyer promotionnel pour journée portes ouvertes">
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Projet J: Brochure Institutionnelle</h3>
+                                <p>Création d'une brochure de présentation pour une ONG.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="video-content" class="tab-content">
+                    <div class="realisation-grid">
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 1]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Spot Publicitaire 30s - Lancement Produit</h3>
+                                <p>Conception et montage vidéo d'un spot pour les réseaux sociaux.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 2]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo Corporate - Présentation d'Entreprise</h3>
+                                <p>Réalisation d'un film institutionnel de 3 minutes.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 3]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Tutoriel Animé</h3>
+                                <p>Motion design et voix-off pour expliquer un service complexe.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 4]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 4</h3>
+                                <p>Description de la vidéo 4.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 5]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 5</h3>
+                                <p>Description de la vidéo 5.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 6]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 6</h3>
+                                <p>Description de la vidéo 6.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 7]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 7</h3>
+                                <p>Description de la vidéo 7.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 8]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 8</h3>
+                                <p>Description de la vidéo 8.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 9]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 9</h3>
+                                <p>Description de la vidéo 9.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Vignette Vidéo 10]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Vidéo 10</h3>
+                                <p>Description de la vidéo 10.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="branding-content" class="tab-content">
+                    <div class="realisation-grid">
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 1]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Refonte de l'Identité Visuelle "FastLogistics"</h3>
+                                <p>Création de logo, palettes de couleurs et guidelines de marque.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 2]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Création de Logo Minimaliste</h3>
+                                <p>Conception d'un logo moderne pour une application SaaS.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 3]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 3</h3>
+                                <p>Développement de la typographie de marque.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 4]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 4</h3>
+                                <p>Création du guide d'utilisation de la marque.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 5]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 5</h3>
+                                <p>Conception de papeterie d'entreprise (entêtes, enveloppes).</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 6]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 6</h3>
+                                <p>Audit et analyse de l'identité visuelle existante.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 7]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 7</h3>
+                                <p>Création d'iconographie spécifique à la marque.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 8]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 8</h3>
+                                <p>Design de signatures e-mail professionnelles.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 9]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 9</h3>
+                                <p>Développement de mascottes ou de personnages de marque.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Logo et Charte 10]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Branding 10</h3>
+                                <p>Design de l'uniforme ou de vêtements d'entreprise.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="campagne-content" class="tab-content">
+                    <div class="realisation-grid">
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub Digitale 1]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne Facebook/Instagram - Génération de Leads</h3>
+                                <p>Création des visuels et des copies pour une campagne de 3 mois.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub Imprimée 2]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Publicité Magazine - Luxe</h3>
+                                <p>Conception d'une double page pour une publication haut de gamme.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 3]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne Adwords Display</h3>
+                                <p>Création d'un ensemble de bannières aux formats IAB.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 4]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne Affichage Urbain</h3>
+                                <p>Design pour des panneaux publicitaires grand format (4x3).</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 5]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne Email Marketing</h3>
+                                <p>Conception de templates d'e-mails promotionnels optimisés.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 6]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne YouTube Pré-roll</h3>
+                                <p>Création de la vignette et des éléments graphiques du spot.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 7]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne Presse Quotidienne</h3>
+                                <p>Annonce noir et blanc pour journal local.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 8]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne Retargeting</h3>
+                                <p>Création de visuels dynamiques pour cibler les visiteurs perdus.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 9]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne de Lancement (Bundle)</h3>
+                                <p>Matériel promotionnel combinant print et digital pour un lancement produit.</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card">
+                            <div class="realisation-visual">
+                                [Exemple Pub 10]
+                            </div>
+                            <div class="realisation-info">
+                                <h3>Campagne 10</h3>
+                                <p>Création de contenus interactifs pour stories Instagram.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="temoignage-content" class="tab-content">
+                    <div class="realisation-grid">
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-orange);">
+                            <div class="realisation-info">
+                                <h3>Étude de Cas 1 : Augmentation du Taux de Conversion</h3>
+                                <p>Détails sur la stratégie et les résultats obtenus pour un client majeur du secteur de la mode.</p>
+                                <p style="font-style: italic; margin-top: 10px;">"Un travail impeccable qui a dépassé nos attentes." - CEO, ModePlus</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-blue);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 2 : Livraison Rapide et Qualité</h3>
+                                <p>Avis d'un client sur la qualité et la rapidité des livrables de branding.</p>
+                                <p style="font-style: italic; margin-top: 10px;">"Jane a compris notre vision immédiatement." - Directeur Marketing, Tech Innov</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-orange);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 3 : UX/UI Parfaite</h3>
+                                <p>Satisfaction d'un client suite à la refonte de son application mobile.</p>
+                                <p style="font-style: italic; margin-top: 10px;">"L'interface est enfin fluide et intuitive." - Chef de Projet, AppSecure</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-blue);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 4 : Respect des Délais</h3>
+                                <p>Commentaire sur l'efficacité et le respect du calendrier de production.</p>
+                                <p style="font-style: italic; margin-top: 10px;">"Une professionnelle fiable à 100%." - Fondateur, ArtisanatLocal</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-orange);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 5 : Créativité Exceptionnelle</h3>
+                                <p>Louanges sur l'approche créative et l'originalité des concepts graphiques.</p>
+                                <p style="font-style: italic; margin-top: 10px;">"Des idées qui sortent de l'ordinaire." - Directrice Artistique, AgenceCom</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-blue);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 6</h3>
+                                <p>Satisfaction pour un projet de vidéo et motion design.</p>
+                                <p style="font-style: italic; margin-top: 10px;">- Client Vidéo Prod</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-orange);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 7</h3>
+                                <p>Rétroaction positive sur le support client et l'accompagnement.</p>
+                                <p style="font-style: italic; margin-top: 10px;">- PME Familiale</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-blue);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 8</h3>
+                                <p>Appréciation pour l'efficacité des campagnes publicitaires gérées.</p>
+                                <p style="font-style: italic; margin-top: 10px;">- Startup Growth</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-orange);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 9</h3>
+                                <p>Éloge sur la qualité du code (si vous êtes également développeuse).</p>
+                                <p style="font-style: italic; margin-top: 10px;">- CTO, BigData Corp</p>
+                            </div>
+                        </div>
+                        <div class="realisation-card" style="border-left: 5px solid var(--primary-blue);">
+                            <div class="realisation-info">
+                                <h3>Témoignage 10</h3>
+                                <p>Synthèse de la collaboration globale.</p>
+                                <p style="font-style: italic; margin-top: 10px;">"Un partenaire indispensable pour l'avenir." - Dirigeant, Holding Fin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="services" class="services">
+            <h2 class="section-title">Ce Que Je Fais</h2>
+            <p class="section-subtitle">Des solutions web complètes, de la conception au déploiement.</p>
+            <div class="service-grid">
+                <div class="service-card">
+                    <span class="service-icon fas fa-palette" style="color: var(--primary-orange);"></span>
+                    <h3>Design UX/UI</h3>
+                    <p>Création de maquettes, prototypes et interfaces utilisateur qui sont à la fois belles et efficaces.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon fas fa-code" style="color: var(--primary-blue);"></span>
+                    <h3>Développement Front-end</h3>
+                    <p>Construction d'interfaces rapides et interactives avec les dernières technologies (React, Vue, etc.).</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon fas fa-server" style="color: var(--primary-orange);"></span>
+                    <h3>Développement Back-end</h3>
+                    <p>Mise en place de serveurs robustes, d'APIs sécurisées et de bases de données évolutives.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon fas fa-cloud" style="color: var(--primary-blue);"></span>
+                    <h3>DevOps & Déploiement</h3>
+                    <p>Automatisation du déploiement et maintenance des applications sur des plateformes cloud (AWS, Azure, etc.).</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="contact" class="contact">
+            <div class="contact-container">
+                <h2 class="section-title" style="color: var(--white);">Entrons en Contact</h2>
+                <p class="section-subtitle" style="color: #ccc;">Je suis disponible pour de nouveaux projets et collaborations.</p>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Informations Clés</h2>
+                        <div class="contact-info-item">
+                            <span class="fas fa-envelope"></span>
+                            <div>
+                                <p>Email</p>
+                                <p>a.tresornke@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="fas fa-phone"></span>
+                            <div>
+                                <p>Téléphone</p>
+                                <p>+236 6 96 93 22 11</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="fas fa-map-marker-alt"></span>
+                            <div>
+                                <p>Localisation</p>
+                                <p>Douala, Cameroun</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nom Complet</label>
+                            <input type="text" id="name" name="name" placeholder="Votre Nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Adresse Email</label>
+                            <input type="email" id="email" name="email" placeholder="Votre Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Votre Message Détaillé" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Envoyer le Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="#" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a href="#" aria-label="GitHub"><span class="fab fa-github"></span></a>
+            <a href="#" aria-label="Twitter"><span class="fab fa-twitter"></span></a>
+        </div>
+        <p>&copy; 2025 Jane Doe - Portfolio Professionnel. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // 1. GESTION DU MENU HAMBURGER & DEFILEMENT
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-links a, a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Pour le défilement fluide
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                    // Fermer la navigation après un clic sur un lien (mobile)
+                    if (navLinks.classList.contains('active')) {
+                        hamburger.classList.remove('active');
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+
+            // 2. GESTION DES ONGLETS (TABS)
+            function showCategory(category) {
+                categoryTabs.forEach(tab => tab.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                const activeTab = document.querySelector(`.category-tab[data-category="${category}"]`);
+                if (activeTab) {
+                    activeTab.classList.add('active');
+                }
+
+                const activeContent = document.getElementById(`${category}-content`);
+                if (activeContent) {
+                    activeContent.classList.add('active');
+                }
+            }
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const category = tab.getAttribute('data-category');
+                    showCategory(category);
+                });
+            });
+
+            // Initialisation: Assurer que le premier onglet est bien affiché au chargement
+            showCategory('conception');
+            
+            // 3. EFFET DE FRAPPE DYNAMIQUE (TYPEWRITER EFFECT)
+            const roleTexts = [
+                "UI designer",
+                "Graphiste",
+                "Community Manager",
+                "Professionnel Créatif"
+            ];
+            const typeWriterElement = document.getElementById('typewriter-text');
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typingSpeed = 100; // Vitesse de frappe (ms)
+            const deletingSpeed = 50; // Vitesse d'effacement (ms)
+            const delayBeforeDelete = 1500; // Délai avant d'effacer (ms)
+
+            function typeWriterEffect() {
+                const currentText = roleTexts[textIndex];
+                
+                if (isDeleting) {
+                    // Phase d'effacement
+                    typeWriterElement.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    // Phase de frappe
+                    typeWriterElement.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let speed = isDeleting ? deletingSpeed : typingSpeed;
+
+                if (!isDeleting && charIndex === currentText.length) {
+                    // Texte complet, passer à la phase d'effacement après un délai
+                    speed = delayBeforeDelete;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    // Effacement complet, passer au texte suivant
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % roleTexts.length;
+                }
+
+                setTimeout(typeWriterEffect, speed);
+            }
+
+            typeWriterEffect();
+        });
+    </script>
+
+</body>
+</html>
